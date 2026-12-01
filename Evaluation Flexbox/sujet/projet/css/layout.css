@@ -1,0 +1,231 @@
+/* ----------------------------------------------------------------------
+   Général
+---------------------------------------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    margin: 0;
+    color: white;
+}
+
+a {
+    color: currentColor;
+    display: inline-block;
+    padding: 10px;
+    transition: color 400ms ease-in-out;
+}
+
+a:hover {
+    color: rgb(32, 192, 255);
+}
+
+/* ----------------------------------------------------------------------
+   Layout principal
+---------------------------------------------------------------------- */
+
+.app-wrapper {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(to bottom, #000000, #313131);
+}
+
+.app-top {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.app-bottom {
+    height: 20%;
+    min-height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #313131;
+    color: white;
+    padding: 20px 25px;
+}
+
+/* ----------------------------------------------------------------------
+   Sidebar
+---------------------------------------------------------------------- */
+
+.app-nav {
+    width: 65px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background: #313131;
+    color: white;
+}
+
+.app-nav a {
+    padding: 10px;
+    font-size: 21px;
+}
+
+/* ----------------------------------------------------------------------
+   Partie album + tracklist
+---------------------------------------------------------------------- */
+
+.app-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+}
+
+/* ----------------------------------------------------------------------
+   Partie album
+---------------------------------------------------------------------- */
+
+.app-content .album {
+    flex: 0 0 60%;
+    display: flex;
+    align-items: flex-start;
+    background: transparent;
+    padding: 25px;
+}
+
+.app-content .cover {
+    width: 23%;
+    max-width: 390px;
+    height: auto;
+    margin-right: 25px;
+}
+
+.app-content .album-infos {
+    color: white;
+}
+
+.app-content .album-infos h1 {
+    font-size: 3.2em;
+    margin-top: 40px;
+    margin-bottom: 30px;
+}
+
+.app-content .album-infos .author,
+.app-content .album-infos .details {
+    font-size: 1.1em;
+}
+
+/* ----------------------------------------------------------------------
+   Partie tracklist
+---------------------------------------------------------------------- */
+
+.app-content .tracklist {
+    flex: 1;
+    background: transparent;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.app-content .track-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1.1em;
+    transition: color 400ms ease-in-out;
+}
+
+.app-content .track-item:hover {
+    color: rgb(32, 192, 255);
+    cursor: pointer;
+}
+
+.app-content .tracklist p {
+    margin: 0;
+    padding: 13px;
+}
+
+/* ----------------------------------------------------------------------
+   Partie Player : lecture en cours + controls
+---------------------------------------------------------------------- */
+
+.app-bottom .current {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: transparent;
+    min-width: 0;
+}
+
+.app-bottom .current-cover {
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+}
+
+.app-bottom .current-details {
+    margin-left: 25px;
+}
+
+.app-bottom .author {
+    font-size: 1.05em;
+    margin: 0;
+}
+
+.app-bottom .track {
+    color: rgb(32, 192, 255);
+    font-size: 1.1em;
+    margin: 0 0 12px;
+}
+
+.app-bottom .controls {
+    width: 30%;
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: transparent;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.app-bottom .controls a {
+    font-size: 21px;
+}
+
+/* Adaptation pour les écrans plus petits */
+
+@media (max-width: 700px) {
+    .app-content .album {
+        flex: 0 0 auto;
+        padding: 15px;
+    }
+
+    .app-content .cover {
+        width: 35%;
+        margin-right: 15px;
+    }
+
+    .app-content .album-infos h1 {
+        font-size: 1.6em;
+        margin-top: 10px;
+    }
+
+    .app-bottom {
+        padding: 10px;
+    }
+
+    .app-bottom .controls {
+        width: 45%;
+    }
+
+    .app-bottom .current-cover {
+        width: 55px;
+        height: 55px;
+    }
+}
